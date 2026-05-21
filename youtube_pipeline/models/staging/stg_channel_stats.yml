@@ -1,0 +1,33 @@
+version: 2 
+
+models:
+  - name: stg_channel_stats
+    description: "Cleaned and typed channel statistics data from raw.raw_channel_stats"
+    columns:
+      - name: channel_id
+        description: "The unique identifier for the YouTube channel."
+        tests:
+          - not_null
+      - name: subscriber_count
+        description: "The number of subscribers the channel has."
+        
+      - name: view_count
+        description: "The total number of views the channel has received."
+        tests:
+          - not_null
+      - name: video_count
+        description: "The total number of videos the channel has published."
+        tests:
+          - not_null
+      - name: snapshot_date
+        description: "The date when the data was extracted from the raw source."
+        tests:
+          - not_null
+      - name: loaded_at
+        description: "The timestamp when the data was loaded into the raw source."
+        tests:
+          - not_null
+      - name: pipeline_run_id
+        description: "The identifier for the pipeline run that extracted this data."
+        tests:
+          - not_null

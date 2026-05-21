@@ -1,0 +1,42 @@
+version: 2 
+
+models:
+  - name: stg_videos
+    description: "Cleaned and typed video data from raw.raw_videos"
+    columns:
+      - name: published_at
+        description: "The date and time when the video was published on YouTube."
+        tests:
+          - not_null
+      - name: channel_id
+        description: "The unique identifier for the YouTube channel that published the video."  
+        tests:
+          - not_null
+      - name: title
+        description: "The title of the YouTube video."
+        tests:
+          - not_null
+      - name: category_id
+        description: "The identifier for the category of the video on YouTube."
+        tests:
+          - not_null
+      - name: duration_seconds
+        description: "The duration of the video in seconds."
+        tests:
+          - not_null
+      - name: video_id
+        description: "The unique identifier for the YouTube video."
+        tests:
+          - not_null
+      - name: snapshot_date
+        description: "The date when the data was extracted from the raw source."
+        tests:
+          - not_null
+      - name: loaded_at
+        description: "The timestamp when the data was loaded into the raw source."
+        tests:
+          - not_null
+      - name: pipeline_run_id
+        description: "The identifier for the pipeline run that extracted this data."
+        tests:
+          - not_null
